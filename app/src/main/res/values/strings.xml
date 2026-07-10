@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">InstantWA</string>
+    <string name="home_title">InstantWA</string>
+    <string name="home_headline">Chat without Saving</string>
+    <string name="home_description">Open a WhatsApp chat instantly by entering a number. No contact clutter, just speed.</string>
+    <string name="phone_number_label">Phone Number</string>
+    <string name="phone_number_placeholder">e.g. +1234567890</string>
+    <string name="phone_number_supporting_text">Include country code (e.g., +1 for US, +91 for India)</string>
+    <string name="message_on_whatsapp">Message on WhatsApp</string>
+    <string name="scan_from_camera">Scan from Camera</string>
+    <string name="whatsapp_not_installed">WhatsApp not installed</string>
+    <string name="invalid_number_toast">Please enter a valid number</string>
+
+    <string name="scanner_title">Scan Number</string>
+    <string name="scanner_instruction">Align phone number within the frame</string>
+    <string name="scanner_sub_instruction">It will be detected automatically</string>
+    <string name="camera_permission_required">Camera permission is required to scan numbers.</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.InstantWA" parent="Theme.MaterialComponents.Light" />
+</resources>

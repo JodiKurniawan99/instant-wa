@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<journey name="My first Journey">
+    <description></description>
+    <actions xml:space="preserve">
+        <action>enter number 081234483828 in textfield phone number and tap button send message on whatsapp this process direct to whatsapp</action>
+    </actions>
+</journey>
