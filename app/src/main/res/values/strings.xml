@@ -6,6 +6,15 @@
     <string name="phone_number_label">Phone Number</string>
     <string name="phone_number_placeholder">e.g. +1234567890</string>
     <string name="phone_number_supporting_text">Include country code (e.g., +1 for US, +91 for India)</string>
+    <string name="message_label">Message (Optional)</string>
+    <string name="message_placeholder">Enter your message here...</string>
+    <string name="add_template">Add to Templates</string>
+    <string name="add_message">Add Message</string>
+    <string name="save_template">Save</string>
+    <string name="new_template_placeholder">Enter new template...</string>
+    <string name="choose_template">Choose Template</string>
+    <string name="templates_title">Your Templates</string>
+    <string name="no_templates">No templates saved yet</string>
     <string name="message_on_whatsapp">Message on WhatsApp</string>
     <string name="scan_from_camera">Scan from Camera</string>
     <string name="whatsapp_not_installed">WhatsApp not installed</string>

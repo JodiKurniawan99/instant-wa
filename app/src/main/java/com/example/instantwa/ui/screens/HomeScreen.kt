@@ -38,6 +38,14 @@ fun HomeScreen(
     onNavigateToScanner: () -> Unit
 ) {
     val phoneNumber by viewModel.phoneNumber.collectAsStateWithLifecycle()
+    val message by viewModel.message.collectAsStateWithLifecycle()
+    val templates by viewModel.templates.collectAsStateWithLifecycle()
+    
+    val sheetState = rememberModalBottomSheetState()
+    var showBottomSheet by remember { mutableStateOf(false) }
+    var showAddDialog by remember { mutableStateOf(false) }
+    var dialogTemplateText by remember { mutableStateOf("") }
+    
     val context = LocalContext.current
     val scrollState = rememberScrollState()
 
@@ -137,7 +145,34 @@ fun HomeScreen(
                 )
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Message Section (Optional)
+            OutlinedTextField(
+                value = message,
+                onValueChange = { viewModel.updateMessage(it) },
+                label = { Text(stringResource(R.string.message_label)) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                placeholder = { Text(stringResource(R.string.message_placeholder)) },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                )
+            )
+
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                Row {
+                    TextButton(onClick = { showAddDialog = true }) {
+                        Text(stringResource(R.string.add_template))
+                    }
+                    TextButton(onClick = { showBottomSheet = true }) {
+                        Text(stringResource(R.string.choose_template))
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Primary Action: Message on WhatsApp
             Button(
@@ -150,7 +185,10 @@ fun HomeScreen(
                     }
 
                     if (sanitizedNumber.isNotEmpty()) {
-                        val url = "https://api.whatsapp.com/send?phone=${sanitizedNumber.replace("+", "")}"
+                        var url = "https://api.whatsapp.com/send?phone=${sanitizedNumber.replace("+", "")}"
+                        if (message.isNotBlank()) {
+                            url += "&text=${Uri.encode(message)}"
+                        }
                         val intent = Intent(Intent.ACTION_VIEW).apply {
                             data = Uri.parse(url)
                         }
@@ -194,6 +232,96 @@ fun HomeScreen(
             }
             
             Spacer(modifier = Modifier.height(48.dp))
+        }
+
+        if (showAddDialog) {
+            AlertDialog(
+                onDismissRequest = { 
+                    showAddDialog = false
+                    dialogTemplateText = ""
+                },
+                title = { Text(stringResource(R.string.add_template)) },
+                text = {
+                    OutlinedTextField(
+                        value = dialogTemplateText,
+                        onValueChange = { dialogTemplateText = it },
+                        placeholder = { Text(stringResource(R.string.new_template_placeholder)) },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            viewModel.addTemplate(dialogTemplateText)
+                            dialogTemplateText = ""
+                            showAddDialog = false
+                        },
+                        enabled = dialogTemplateText.isNotBlank()
+                    ) {
+                        Text(stringResource(R.string.save_template))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { 
+                        showAddDialog = false
+                        dialogTemplateText = ""
+                    }) {
+                        Text(stringResource(android.R.string.cancel))
+                    }
+                }
+            )
+        }
+
+        if (showBottomSheet) {
+            ModalBottomSheet(
+                onDismissRequest = { 
+                    showBottomSheet = false
+                },
+                sheetState = sheetState
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 32.dp, start = 24.dp, end = 24.dp)
+                ) {
+                    Text(
+                        stringResource(R.string.templates_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(vertical = 16.dp)
+                    )
+
+                    if (templates.isEmpty()) {
+                        Text(
+                            stringResource(R.string.no_templates),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 8.dp)
+                        )
+                    } else {
+                        templates.forEach { template ->
+                            Surface(
+                                onClick = {
+                                    viewModel.updateMessage(template)
+                                    showBottomSheet = false
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            ) {
+                                Text(
+                                    template,
+                                    modifier = Modifier.padding(16.dp),
+                                    style = MaterialTheme.typography.bodyLarge
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
