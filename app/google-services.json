@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "63563756639",
+    "project_id": "instan-wa",
+    "storage_bucket": "instan-wa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:63563756639:android:c7a8d1eb6f6d323f7617ea",
+        "android_client_info": {
+          "package_name": "com.example.instantwa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtnw9i1QEvSvKrnz2rmWLDT3qAVJX7EW0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
